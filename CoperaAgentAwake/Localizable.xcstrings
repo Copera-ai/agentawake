@@ -1,0 +1,216 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Cancel": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Check for Updates…": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar atualizações…"
+          }
+        }
+      }
+    },
+    "Copera AgentAwake needs your password once, so it can turn sleep on and off.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Copera AgentAwake precisa da sua senha uma única vez, para poder ligar e desligar o sono do Mac."
+          }
+        }
+      }
+    },
+    "Copera AgentAwake needs your password to restore normal sleep and remove its permission.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Copera AgentAwake precisa da sua senha para voltar o sono ao normal e remover a permissão."
+          }
+        }
+      }
+    },
+    "Copera AgentAwake: keeping your Mac awake": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copera AgentAwake: mantendo o Mac acordado"
+          }
+        }
+      }
+    },
+    "Copera AgentAwake: your Mac sleeps normally": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copera AgentAwake: o Mac dorme normalmente"
+          }
+        }
+      }
+    },
+    "Could not get permission": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível obter a permissão"
+          }
+        }
+      }
+    },
+    "Could not uninstall": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível desinstalar"
+          }
+        }
+      }
+    },
+    "Does not sleep, even with the lid closed": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não dorme, nem com a tampa fechada"
+          }
+        }
+      }
+    },
+    "Keep awake": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manter acordado"
+          }
+        }
+      }
+    },
+    "Open at Login": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ao iniciar o Mac"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sair"
+          }
+        }
+      }
+    },
+    "Turn it on or off again to allow it": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligue ou desligue de novo para permitir"
+          }
+        }
+      }
+    },
+    "Uninstall": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desinstalar"
+          }
+        }
+      }
+    },
+    "Uninstall Copera AgentAwake?": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desinstalar o Copera AgentAwake?"
+          }
+        }
+      }
+    },
+    "Uninstall…": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desinstalar…"
+          }
+        }
+      }
+    },
+    "Update to version %@…": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atualizar para a versão %@…"
+          }
+        }
+      }
+    },
+    "Your Mac goes back to sleeping normally, the permission is removed and the app moves to the Trash.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mac volta a dormir normalmente, a permissão é removida e o app vai para o Lixo."
+          }
+        }
+      }
+    },
+    "Your Mac sleeps normally": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mac dorme normalmente"
+          }
+        }
+      }
+    },
+    "macOS did not apply the change": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS não aplicou a mudança"
+          }
+        }
+      }
+    },
+    "macOS does not report the sleep setting": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS não informa o ajuste de sono"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

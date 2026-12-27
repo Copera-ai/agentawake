@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+
+# Xcode: generated project (regenerate with `make gen`)
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+build/
+CoperaAgentAwake/Info.plist
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Signing: the development team id is local only
+.team-id
+
+# Secrets, signing material, Sparkle keys
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+*.key
+*.pem
+secrets/
+
+# Local working notes
+docs/*
+!docs/images/

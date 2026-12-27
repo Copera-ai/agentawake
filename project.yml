@@ -1,0 +1,92 @@
+# Copera AgentAwake for macOS: XcodeGen spec, the source of truth for identifiers, signing
+# and Info.plist keys. Run `make gen` after editing; never edit the generated project.
+name: CoperaAgentAwake
+
+options:
+  bundleIdPrefix: ai.copera
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+packages:
+  AwakeKit:
+    path: Packages/AwakeKit
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    # Keep in sync with SPARKLE_VERSION in scripts/sparkle-tools.sh.
+    exactVersion: 2.10.0
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ARCHS: arm64
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    # No team in the repo: the Makefile and scripts/release.sh pass it (gitignored .team-id).
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: "$(TEAM_ID)"
+    ENABLE_HARDENED_RUNTIME: "YES"
+    DEAD_CODE_STRIPPING: "YES"
+    MARKETING_VERSION: "1.0.0"
+    # Placeholder for local builds; Release builds fail with it (see preBuildScripts).
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  CoperaAgentAwake:
+    type: application
+    platform: macOS
+    sources:
+      - path: CoperaAgentAwake
+        excludes: [Info.plist]
+    dependencies:
+      - package: AwakeKit
+      - package: Sparkle
+    preBuildScripts:
+      # Sparkle compares CFBundleVersion, so a release must carry a real, growing number.
+      - name: Require release build number
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "$CONFIGURATION" = "Release" ] && [ "$CURRENT_PROJECT_VERSION" = "1" ]; then
+            echo "error: Release builds need a real build number. Use make release."
+            exit 1
+          fi
+    settings:
+      base:
+        PRODUCT_NAME: "Copera AgentAwake"
+        PRODUCT_MODULE_NAME: CoperaAgentAwake
+        PRODUCT_BUNDLE_IDENTIFIER: ai.copera.agentawake
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        # Its own name and id, so a Debug build never shares settings with the real app.
+        Debug:
+          PRODUCT_NAME: "Copera AgentAwake Dev"
+          PRODUCT_BUNDLE_IDENTIFIER: ai.copera.agentawake.dev
+    info:
+      path: CoperaAgentAwake/Info.plist
+      properties:
+        CFBundleDisplayName: $(PRODUCT_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, pt-BR]
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSMultipleInstancesProhibited: true
+        # Menu bar only: no Dock icon.
+        LSUIElement: true
+        NSHumanReadableCopyright: © Copera
+        SUFeedURL: https://github.com/Copera-ai/agentawake/releases/latest/download/appcast.xml
+        # EdDSA public key; the private key lives in the login keychain (`make sparkle-key`).
+        SUPublicEDKey: DnKdmcfb1mQ+mT/hAEJiCz+qyaoVo2kxG8ct14j8W58=
+        SUEnableAutomaticChecks: true
+        SUScheduledCheckInterval: 3600
+
+schemes:
+  CoperaAgentAwake:
+    build:
+      targets:
+        CoperaAgentAwake: all
+    run:
+      config: Debug
+    archive:
+      config: Release
