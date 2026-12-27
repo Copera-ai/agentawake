@@ -3,6 +3,10 @@
 All notable changes to Copera AgentAwake. Each `## <version>` section is used as the
 GitHub Release notes and the in-app update notes.
 
+## 1.0.1
+
+- The switch no longer moves or flickers when you turn it on or off.
+
 ## 1.0.0
 
 - **One switch**: keep your Mac awake with the lid closed and no external display, or let it sleep normally.

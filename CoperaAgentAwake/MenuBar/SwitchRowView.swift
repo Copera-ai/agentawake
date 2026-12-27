@@ -6,6 +6,9 @@ struct SwitchRow: View {
     var isOn = false
     var isEnabled = true
     var detail = ""
+    /// Every text `detail` can show. The row is always as wide as the longest one, so the
+    /// switch stays put when the text changes.
+    var allDetails: [String] = []
     /// Lines the title up with the other items, which shift when one has a checkmark.
     var isIndented = false
     var onToggle: @MainActor (Bool) -> Void = { _ in }
@@ -14,11 +17,16 @@ struct SwitchRow: View {
         Toggle(isOn: Binding(get: { isOn }, set: { onToggle($0) })) {
             VStack(alignment: .leading, spacing: 1) {
                 Text("Keep awake").font(.system(size: NSFont.systemFontSize, weight: .semibold))
-                Text(detail).font(.system(size: NSFont.smallSystemFontSize)).foregroundStyle(.secondary)
+                ZStack(alignment: .leading) {
+                    ForEach(allDetails, id: \.self) { Text($0).hidden() }
+                    Text(detail).foregroundStyle(.secondary)
+                }
+                .font(.system(size: NSFont.smallSystemFontSize))
             }
         }
         .toggleStyle(MenuSwitchStyle())
-        .disabled(!isEnabled)
+        // Not `disabled`: it would dim the row for the instant a change takes.
+        .allowsHitTesting(isEnabled)
         .padding(.leading, isIndented ? 30 : 16)
         .padding(.trailing, 16)
         .padding(.vertical, 6)

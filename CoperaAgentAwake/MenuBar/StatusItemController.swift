@@ -111,6 +111,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
             isOn: controller.isAwake == true,
             isEnabled: !controller.isChanging,
             detail: detail,
+            allDetails: Detail.all,
             isIndented: loginItem.state == .on
         ) { [controller] awake in
             Task { await controller.setAwake(awake) }
@@ -118,17 +119,27 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         row.setFrameSize(row.fittingSize)
     }
 
+    private enum Detail {
+        static let awake = String(localized: "Does not sleep, even with the lid closed")
+        static let normal = String(localized: "Your Mac sleeps normally")
+        static let unknown = String(localized: "macOS does not report the sleep setting")
+        static let needsPermission = String(localized: "Turn it on or off again to allow it")
+        static let notApplied = String(localized: "macOS did not apply the change")
+        static let failed = String(localized: "Could not get permission")
+        static let all = [awake, normal, unknown, needsPermission, notApplied, failed]
+    }
+
     private var detail: String {
         switch controller.problem {
-        case .needsPermission: return String(localized: "Turn it on or off again to allow it")
-        case .notApplied: return String(localized: "macOS did not apply the change")
-        case .failed: return String(localized: "Could not get permission")
+        case .needsPermission: return Detail.needsPermission
+        case .notApplied: return Detail.notApplied
+        case .failed: return Detail.failed
         case nil: break
         }
         switch controller.isAwake {
-        case true: return String(localized: "Does not sleep, even with the lid closed")
-        case false: return String(localized: "Your Mac sleeps normally")
-        default: return String(localized: "macOS does not report the sleep setting")
+        case true: return Detail.awake
+        case false: return Detail.normal
+        default: return Detail.unknown
         }
     }
 
