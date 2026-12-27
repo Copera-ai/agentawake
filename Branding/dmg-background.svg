@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="400" viewBox="0 0 660 400">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4FBFC"/><stop offset="1" stop-color="#D5ECF0"/></linearGradient></defs>
+  <rect width="660" height="400" fill="url(#bg)"/>
+  <path d="M282 190 H372 M352 170 L374 190 L352 210" fill="none" stroke="#1C7F95" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="330" y="338" text-anchor="middle" font-family="SF Pro, System Font" font-size="15" fill="#0A3D5C">Drag Copera AgentAwake to Applications</text>
+</svg>
